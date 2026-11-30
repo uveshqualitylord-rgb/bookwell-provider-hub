@@ -10,33 +10,256 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminDashboardRouteImport } from './routes/admin-dashboard'
+import { Route as CustomerDashboardRouteImport } from './routes/customer-dashboard'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProviderDashboardRouteImport } from './routes/provider-dashboard'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ServiceDetailsRouteImport } from './routes/service-details'
+import { Route as ServiceDiscoveryRouteImport } from './routes/service-discovery'
+import { Route as SignUpLoginScreenRouteImport } from './routes/sign-up-login-screen'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AdminDashboardSectionRouteImport } from './routes/admin-dashboard.$section'
+import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as BookingsIdRouteImport } from './routes/bookings.$id'
+import { Route as CustomerDashboardSectionRouteImport } from './routes/customer-dashboard.$section'
+import { Route as ProviderDashboardSectionRouteImport } from './routes/provider-dashboard.$section'
+import { Route as ProvidersIdRouteImport } from './routes/providers.$id'
+import { Route as UsersIdRouteImport } from './routes/users.$id'
+import { Route as BookingsIdReceiptRouteImport } from './routes/bookings.$id.receipt'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/admin-dashboard',
+  path: '/admin-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerDashboardRoute = CustomerDashboardRouteImport.update({
+  id: '/customer-dashboard',
+  path: '/customer-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProviderDashboardRoute = ProviderDashboardRouteImport.update({
+  id: '/provider-dashboard',
+  path: '/provider-dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceDetailsRoute = ServiceDetailsRouteImport.update({
+  id: '/service-details',
+  path: '/service-details',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceDiscoveryRoute = ServiceDiscoveryRouteImport.update({
+  id: '/service-discovery',
+  path: '/service-discovery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignUpLoginScreenRoute = SignUpLoginScreenRouteImport.update({
+  id: '/sign-up-login-screen',
+  path: '/sign-up-login-screen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDashboardSectionRoute = AdminDashboardSectionRouteImport.update({
+  id: '/$section',
+  path: '/$section',
+  getParentRoute: () => AdminDashboardRoute,
+} as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingsIdRoute = BookingsIdRouteImport.update({
+  id: '/bookings/$id',
+  path: '/bookings/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerDashboardSectionRoute =
+  CustomerDashboardSectionRouteImport.update({
+    id: '/$section',
+    path: '/$section',
+    getParentRoute: () => CustomerDashboardRoute,
+  } as any)
+const ProviderDashboardSectionRoute =
+  ProviderDashboardSectionRouteImport.update({
+    id: '/$section',
+    path: '/$section',
+    getParentRoute: () => ProviderDashboardRoute,
+  } as any)
+const ProvidersIdRoute = ProvidersIdRouteImport.update({
+  id: '/providers/$id',
+  path: '/providers/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsersIdRoute = UsersIdRouteImport.update({
+  id: '/users/$id',
+  path: '/users/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookingsIdReceiptRoute = BookingsIdReceiptRouteImport.update({
+  id: '/receipt',
+  path: '/receipt',
+  getParentRoute: () => BookingsIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin-dashboard': typeof AdminDashboardRouteWithChildren
+  '/customer-dashboard': typeof CustomerDashboardRouteWithChildren
+  '/privacy': typeof PrivacyRoute
+  '/provider-dashboard': typeof ProviderDashboardRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
+  '/service-details': typeof ServiceDetailsRoute
+  '/service-discovery': typeof ServiceDiscoveryRoute
+  '/sign-up-login-screen': typeof SignUpLoginScreenRoute
+  '/terms': typeof TermsRoute
+  '/admin-dashboard/$section': typeof AdminDashboardSectionRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/bookings/$id': typeof BookingsIdRouteWithChildren
+  '/customer-dashboard/$section': typeof CustomerDashboardSectionRoute
+  '/provider-dashboard/$section': typeof ProviderDashboardSectionRoute
+  '/providers/$id': typeof ProvidersIdRoute
+  '/users/$id': typeof UsersIdRoute
+  '/bookings/$id/receipt': typeof BookingsIdReceiptRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin-dashboard': typeof AdminDashboardRouteWithChildren
+  '/customer-dashboard': typeof CustomerDashboardRouteWithChildren
+  '/privacy': typeof PrivacyRoute
+  '/provider-dashboard': typeof ProviderDashboardRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
+  '/service-details': typeof ServiceDetailsRoute
+  '/service-discovery': typeof ServiceDiscoveryRoute
+  '/sign-up-login-screen': typeof SignUpLoginScreenRoute
+  '/terms': typeof TermsRoute
+  '/admin-dashboard/$section': typeof AdminDashboardSectionRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/bookings/$id': typeof BookingsIdRouteWithChildren
+  '/customer-dashboard/$section': typeof CustomerDashboardSectionRoute
+  '/provider-dashboard/$section': typeof ProviderDashboardSectionRoute
+  '/providers/$id': typeof ProvidersIdRoute
+  '/users/$id': typeof UsersIdRoute
+  '/bookings/$id/receipt': typeof BookingsIdReceiptRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin-dashboard': typeof AdminDashboardRouteWithChildren
+  '/customer-dashboard': typeof CustomerDashboardRouteWithChildren
+  '/privacy': typeof PrivacyRoute
+  '/provider-dashboard': typeof ProviderDashboardRouteWithChildren
+  '/reset-password': typeof ResetPasswordRoute
+  '/service-details': typeof ServiceDetailsRoute
+  '/service-discovery': typeof ServiceDiscoveryRoute
+  '/sign-up-login-screen': typeof SignUpLoginScreenRoute
+  '/terms': typeof TermsRoute
+  '/admin-dashboard/$section': typeof AdminDashboardSectionRoute
+  '/auth/callback': typeof AuthCallbackRoute
+  '/bookings/$id': typeof BookingsIdRouteWithChildren
+  '/customer-dashboard/$section': typeof CustomerDashboardSectionRoute
+  '/provider-dashboard/$section': typeof ProviderDashboardSectionRoute
+  '/providers/$id': typeof ProvidersIdRoute
+  '/users/$id': typeof UsersIdRoute
+  '/bookings/$id/receipt': typeof BookingsIdReceiptRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin-dashboard'
+    | '/customer-dashboard'
+    | '/privacy'
+    | '/provider-dashboard'
+    | '/reset-password'
+    | '/service-details'
+    | '/service-discovery'
+    | '/sign-up-login-screen'
+    | '/terms'
+    | '/admin-dashboard/$section'
+    | '/auth/callback'
+    | '/bookings/$id'
+    | '/customer-dashboard/$section'
+    | '/provider-dashboard/$section'
+    | '/providers/$id'
+    | '/users/$id'
+    | '/bookings/$id/receipt'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin-dashboard'
+    | '/customer-dashboard'
+    | '/privacy'
+    | '/provider-dashboard'
+    | '/reset-password'
+    | '/service-details'
+    | '/service-discovery'
+    | '/sign-up-login-screen'
+    | '/terms'
+    | '/admin-dashboard/$section'
+    | '/auth/callback'
+    | '/bookings/$id'
+    | '/customer-dashboard/$section'
+    | '/provider-dashboard/$section'
+    | '/providers/$id'
+    | '/users/$id'
+    | '/bookings/$id/receipt'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin-dashboard'
+    | '/customer-dashboard'
+    | '/privacy'
+    | '/provider-dashboard'
+    | '/reset-password'
+    | '/service-details'
+    | '/service-discovery'
+    | '/sign-up-login-screen'
+    | '/terms'
+    | '/admin-dashboard/$section'
+    | '/auth/callback'
+    | '/bookings/$id'
+    | '/customer-dashboard/$section'
+    | '/provider-dashboard/$section'
+    | '/providers/$id'
+    | '/users/$id'
+    | '/bookings/$id/receipt'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminDashboardRoute: typeof AdminDashboardRouteWithChildren
+  CustomerDashboardRoute: typeof CustomerDashboardRouteWithChildren
+  PrivacyRoute: typeof PrivacyRoute
+  ProviderDashboardRoute: typeof ProviderDashboardRouteWithChildren
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  ServiceDetailsRoute: typeof ServiceDetailsRoute
+  ServiceDiscoveryRoute: typeof ServiceDiscoveryRoute
+  SignUpLoginScreenRoute: typeof SignUpLoginScreenRoute
+  TermsRoute: typeof TermsRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
+  BookingsIdRoute: typeof BookingsIdRouteWithChildren
+  ProvidersIdRoute: typeof ProvidersIdRoute
+  UsersIdRoute: typeof UsersIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +271,189 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin-dashboard': {
+      id: '/admin-dashboard'
+      path: '/admin-dashboard'
+      fullPath: '/admin-dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer-dashboard': {
+      id: '/customer-dashboard'
+      path: '/customer-dashboard'
+      fullPath: '/customer-dashboard'
+      preLoaderRoute: typeof CustomerDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/provider-dashboard': {
+      id: '/provider-dashboard'
+      path: '/provider-dashboard'
+      fullPath: '/provider-dashboard'
+      preLoaderRoute: typeof ProviderDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-details': {
+      id: '/service-details'
+      path: '/service-details'
+      fullPath: '/service-details'
+      preLoaderRoute: typeof ServiceDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-discovery': {
+      id: '/service-discovery'
+      path: '/service-discovery'
+      fullPath: '/service-discovery'
+      preLoaderRoute: typeof ServiceDiscoveryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-up-login-screen': {
+      id: '/sign-up-login-screen'
+      path: '/sign-up-login-screen'
+      fullPath: '/sign-up-login-screen'
+      preLoaderRoute: typeof SignUpLoginScreenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-dashboard/$section': {
+      id: '/admin-dashboard/$section'
+      path: '/$section'
+      fullPath: '/admin-dashboard/$section'
+      preLoaderRoute: typeof AdminDashboardSectionRouteImport
+      parentRoute: typeof AdminDashboardRoute
+    }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookings/$id': {
+      id: '/bookings/$id'
+      path: '/bookings/$id'
+      fullPath: '/bookings/$id'
+      preLoaderRoute: typeof BookingsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer-dashboard/$section': {
+      id: '/customer-dashboard/$section'
+      path: '/$section'
+      fullPath: '/customer-dashboard/$section'
+      preLoaderRoute: typeof CustomerDashboardSectionRouteImport
+      parentRoute: typeof CustomerDashboardRoute
+    }
+    '/provider-dashboard/$section': {
+      id: '/provider-dashboard/$section'
+      path: '/$section'
+      fullPath: '/provider-dashboard/$section'
+      preLoaderRoute: typeof ProviderDashboardSectionRouteImport
+      parentRoute: typeof ProviderDashboardRoute
+    }
+    '/providers/$id': {
+      id: '/providers/$id'
+      path: '/providers/$id'
+      fullPath: '/providers/$id'
+      preLoaderRoute: typeof ProvidersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/users/$id': {
+      id: '/users/$id'
+      path: '/users/$id'
+      fullPath: '/users/$id'
+      preLoaderRoute: typeof UsersIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bookings/$id/receipt': {
+      id: '/bookings/$id/receipt'
+      path: '/receipt'
+      fullPath: '/bookings/$id/receipt'
+      preLoaderRoute: typeof BookingsIdReceiptRouteImport
+      parentRoute: typeof BookingsIdRoute
+    }
   }
 }
 
+interface AdminDashboardRouteChildren {
+  AdminDashboardSectionRoute: typeof AdminDashboardSectionRoute
+}
+
+const AdminDashboardRouteChildren: AdminDashboardRouteChildren = {
+  AdminDashboardSectionRoute: AdminDashboardSectionRoute,
+}
+
+const AdminDashboardRouteWithChildren = AdminDashboardRoute._addFileChildren(
+  AdminDashboardRouteChildren,
+)
+
+interface CustomerDashboardRouteChildren {
+  CustomerDashboardSectionRoute: typeof CustomerDashboardSectionRoute
+}
+
+const CustomerDashboardRouteChildren: CustomerDashboardRouteChildren = {
+  CustomerDashboardSectionRoute: CustomerDashboardSectionRoute,
+}
+
+const CustomerDashboardRouteWithChildren =
+  CustomerDashboardRoute._addFileChildren(CustomerDashboardRouteChildren)
+
+interface ProviderDashboardRouteChildren {
+  ProviderDashboardSectionRoute: typeof ProviderDashboardSectionRoute
+}
+
+const ProviderDashboardRouteChildren: ProviderDashboardRouteChildren = {
+  ProviderDashboardSectionRoute: ProviderDashboardSectionRoute,
+}
+
+const ProviderDashboardRouteWithChildren =
+  ProviderDashboardRoute._addFileChildren(ProviderDashboardRouteChildren)
+
+interface BookingsIdRouteChildren {
+  BookingsIdReceiptRoute: typeof BookingsIdReceiptRoute
+}
+
+const BookingsIdRouteChildren: BookingsIdRouteChildren = {
+  BookingsIdReceiptRoute: BookingsIdReceiptRoute,
+}
+
+const BookingsIdRouteWithChildren = BookingsIdRoute._addFileChildren(
+  BookingsIdRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminDashboardRoute: AdminDashboardRouteWithChildren,
+  CustomerDashboardRoute: CustomerDashboardRouteWithChildren,
+  PrivacyRoute: PrivacyRoute,
+  ProviderDashboardRoute: ProviderDashboardRouteWithChildren,
+  ResetPasswordRoute: ResetPasswordRoute,
+  ServiceDetailsRoute: ServiceDetailsRoute,
+  ServiceDiscoveryRoute: ServiceDiscoveryRoute,
+  SignUpLoginScreenRoute: SignUpLoginScreenRoute,
+  TermsRoute: TermsRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
+  BookingsIdRoute: BookingsIdRouteWithChildren,
+  ProvidersIdRoute: ProvidersIdRoute,
+  UsersIdRoute: UsersIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

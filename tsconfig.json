@@ -30,7 +30,10 @@
     "exactOptionalPropertyTypes": true,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "next/link": ["./src/lib/legacy-link.tsx"],
+      "next/navigation": ["./src/lib/legacy-navigation.ts"],
+      "next/dynamic": ["./src/lib/legacy-dynamic.tsx"]
     }
   }
 }

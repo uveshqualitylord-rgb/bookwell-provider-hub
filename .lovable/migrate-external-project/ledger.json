@@ -1,0 +1,19 @@
+{
+  "source": "code archive",
+  "application": "BookNest",
+  "capabilities": [
+    {"capability":"application code and routes","source":"uploaded ZIP; 17 routes detected","outcome":"migrate to TanStack Start while preserving marketplace workflows","status":"in_progress","next_action":"inspect route components and recreate the supported customer, provider, and admin experiences"},
+    {"capability":"database schema","source":"10 SQL migrations detected","outcome":"migrate schema to Lovable Cloud","status":"pending","next_action":"review each migration and apply compatible schema in dependency order"},
+    {"capability":"application records","source":"no record export attached","outcome":"not imported","status":"pending","next_action":"request sanitized CSV or JSON exports after the preview"},
+    {"capability":"authentication and user identities","source":"source uses hosted auth; user export absent","outcome":"replace with Lovable Cloud Auth; preserve profile and ownership mapping when exports are supplied","status":"pending","next_action":"inspect auth flows, recreate sign-in, and request user identity export after preview"},
+    {"capability":"authorization and roles","source":"source SQL policies and app role checks","outcome":"migrate after review","status":"pending","next_action":"inspect row policies and role checks, then carry them into Cloud"},
+    {"capability":"uploaded file bytes","source":"archive contains app logo and no user uploads","outcome":"app logo to preserve; existing user-uploaded file data unknown","status":"pending","next_action":"inspect image references and request storage export if source storage has existing files"},
+    {"capability":"external payment provider","source":"Stripe SDK and payment migrations detected","outcome":"preserve integration; live checkout/refunds depend on existing provider credentials","status":"pending","next_action":"inspect payment functions and request required Stripe values securely before live verification"},
+    {"capability":"public endpoints and callbacks","source":"auth callback route and payment functions detected","outcome":"recreate compatible callbacks without cutting over existing callers","status":"pending","next_action":"inventory endpoint contracts and retain provider-facing routes"},
+    {"capability":"webhooks","source":"payment functions detected; webhook inventory not yet verified","outcome":"pending inspection","status":"pending","next_action":"inspect Stripe webhook and callback call sites"},
+    {"capability":"scheduled jobs","source":"archive has no schedule inventory","outcome":"pending inspection","status":"pending","next_action":"check migrations and configuration for scheduled jobs"},
+    {"capability":"secrets and configuration","source":"source env variable names detected; secret values excluded","outcome":"do not copy source secrets; request retained provider credentials securely when needed","status":"pending","next_action":"inspect variable usage and request only missing retained-service secrets through secure form"},
+    {"capability":"cutover","source":"source project and existing external callers","outcome":"not performed","status":"pending","next_action":"keep source endpoints and provider accounts active until an explicit cutover"},
+    {"capability":"verification","source":"not yet run","outcome":"pending","status":"pending","next_action":"verify build, route rendering, and representative booking flows after implementation"}
+  ]
+}

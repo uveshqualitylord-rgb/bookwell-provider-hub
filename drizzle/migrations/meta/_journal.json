@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796030358704,
+      "tag": "0000_booknest_core_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796030667122,
+      "tag": "0001_booknest_booking_core_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796030691292,
+      "tag": "0002_booknest_promotions_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796030739094,
+      "tag": "0003_booknest_refunds_reschedules",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796031062036,
+      "tag": "0004_booknest_auth_privileges",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796031845071,
+      "tag": "0005_booknest_rpc_execute_permissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796032898369,
+      "tag": "0006_booknest_reschedule_future_slot_guard",
+      "breakpoints": true
+    }
+  ]
+}
