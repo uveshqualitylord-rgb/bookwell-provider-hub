@@ -1,5 +1,9 @@
 # BookNest migration
-- [ ] Rebuild the marketplace and its customer, provider, and admin screens in TanStack Start.
-- [ ] Move schema and authorization to Lovable Cloud; keep imported records and user accounts pending until exports arrive.
-- [ ] Preserve Stripe checkout/refund contracts and authentication behavior without copying source secrets.
-- [ ] Verify routes, booking flow, build signals, and document remaining data or credential blockers.
+- [x] Rebuild the marketplace routes and customer, provider, and admin screens with protected role access.
+- [x] Migrate the schema, authorization, bookings, promos, refunds, messaging, and service-image storage setup to Lovable Cloud without demo rows.
+- [x] Preserve Stripe checkout/refund behavior and managed sign-in without copying source secrets.
+- [x] Verify public pages, category filters, signup, protected redirects, metadata, build, and focused tests.
+- [ ] Import existing application records and account identities after exports arrive.
+- [ ] Import existing provider photos if the source storage contains them.
+- [ ] Verify signed-in booking/refund journeys and live Stripe checkout after the data and Stripe key are available.
+- [ ] Complete source cutover only after explicit approval.
