@@ -27,6 +27,7 @@ export type Database = {
           severity: string
           target: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_name?: string
@@ -72,6 +73,7 @@ export type Database = {
           refund_percent: number
           status: Database["public"]["Enums"]["case_status"]
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string
           booking_id: string
@@ -148,6 +150,7 @@ export type Database = {
           reason: string
           status: Database["public"]["Enums"]["reschedule_status"]
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -237,6 +240,7 @@ export type Database = {
           stripe_refund_id: string | null
           stripe_session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           booking_fee?: number
@@ -337,6 +341,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -364,6 +369,7 @@ export type Database = {
           user_a: string
           user_b: string
         }
+        ComputedFields: never
         Insert: {
           admin_thread?: boolean
           created_at?: string
@@ -410,6 +416,7 @@ export type Database = {
           legacy_user_id: string
           linked_at: string | null
         }
+        ComputedFields: never
         Insert: {
           auth_user_id?: string | null
           created_at?: string
@@ -445,6 +452,7 @@ export type Database = {
           read_at: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           conversation_id: string
@@ -493,6 +501,7 @@ export type Database = {
           starts_at: string
           used_count: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -554,6 +563,7 @@ export type Database = {
           id: string
           promo_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -603,6 +613,7 @@ export type Database = {
           provider_id: string
           start_time: string
         }
+        ComputedFields: never
         Insert: {
           day_of_week: number
           enabled?: boolean
@@ -651,6 +662,7 @@ export type Database = {
           work_days: number[]
           years_experience: number
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           bookings_done?: number
@@ -713,6 +725,7 @@ export type Database = {
           target_id: string
           target_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -756,6 +769,7 @@ export type Database = {
           rating: number
           service_id: string
         }
+        ComputedFields: never
         Insert: {
           author_alt?: string
           author_id?: string | null
@@ -838,6 +852,7 @@ export type Database = {
           tags: string[]
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           code: string
@@ -906,6 +921,7 @@ export type Database = {
           status: Database["public"]["Enums"]["account_status"]
           zip: string
         }
+        ComputedFields: never
         Insert: {
           avatar_alt?: string
           avatar_url?: string
@@ -939,6 +955,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
@@ -967,7 +984,7 @@ export type Database = {
         Returns: Json
       }
       admin_list_user_profiles: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avatar_alt: string
           avatar_url: string
@@ -984,14 +1001,14 @@ export type Database = {
         }[]
       }
       analytics_category_volume: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           bookings: number
           category: string
         }[]
       }
       analytics_daily_bookings: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           bookings: number
           cancelled: number
@@ -1026,8 +1043,8 @@ export type Database = {
         }
         Returns: Json
       }
-      current_app_role: { Args: never; Returns: string }
-      current_profile_id: { Args: never; Returns: string }
+      current_app_role: { Args: Record<PropertyKey, never>; Returns: string }
+      current_profile_id: { Args: Record<PropertyKey, never>; Returns: string }
       decide_refund_case: {
         Args: { p_admin_note?: string; p_approve: boolean; p_case_id: string }
         Returns: Json
@@ -1044,7 +1061,7 @@ export type Database = {
           slot_time: string
         }[]
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_conversation_member: {
         Args: { p_conversation_id: string }
         Returns: boolean
@@ -1054,7 +1071,7 @@ export type Database = {
         Returns: Json
       }
       list_admin_contacts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           avatar_url: string
           full_name: string
@@ -1086,11 +1103,14 @@ export type Database = {
         }
         Returns: Json
       }
-      my_provider_id: { Args: never; Returns: string }
+      my_provider_id: { Args: Record<PropertyKey, never>; Returns: string }
       preview_cancellation: { Args: { p_booking_id: string }; Returns: Json }
       promo_invalid_reason: {
         Args: {
-          p: Database["public"]["Tables"]["promo_codes"]["Row"]
+          p: Omit<
+            Database["public"]["Tables"]["promo_codes"]["Row"],
+            Database["public"]["Tables"]["promo_codes"]["ComputedFields"]
+          >
           p_provider_id: string
           p_service_id: string
         }
