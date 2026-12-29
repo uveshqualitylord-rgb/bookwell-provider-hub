@@ -31,3 +31,6 @@ use the editor.
 
 ## Realtime subscriptions
 - Use owner- or conversation-filtered listeners on already-published tables; broad subscriptions expose unnecessary private booking and messaging changes.
+
+## BookNest backend ownership
+- After the separately approved backend cutover, use the original Supabase project as BookNest's sole auth, database, and storage owner to avoid split sessions and records.
